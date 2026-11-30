@@ -1,87 +1,85 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-const AddTask = () => {
-  const [data, setData] = useState([]);
+const AddTask = ({ habits, setHabits, doneIds, toggleHabit }) => {
   const [dailyHabit, setDailyHabit] = useState("");
   const [inputBox, showInputBox] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [editText, setEditText] = useState("");
 
-  useEffect(() => {
-    const habits = localStorage.getItem("habit");
+  const addNewHabit = () => {
+    const text = dailyHabit.trim();
+    if (!text) return;
+    setHabits([...habits, { id: Date.now(), text }]);
+    setDailyHabit("");
+    showInputBox(false);
+  };
 
-    if (habits) {
-      setData(JSON.parse(habits))
-    } 
-  }, []);
+  const startEdit = (habit) => {
+    setEditingId(habit.id);
+    setEditText(habit.text);
+  };
 
-  const handleInputBox = () => {
-    showInputBox(true)
-  }
-
-  const addNewHabit = (habit) => {
-    if (habit.trim() === "") return;
-    const newHabit = {
-      "id": Date.now(),
-      "text": habit, 
-      "completed": false,
+  const saveEdit = () => {
+    const text = editText.trim();
+    if (text) {
+      setHabits(
+        habits.map((h) => (h.id === editingId ? { ...h, text } : h))
+      );
     }
-    const updatedData = [...data, newHabit]
-    setData(updatedData)
-    localStorage.setItem("habit", JSON.stringify(updatedData))
-  }
+    setEditingId(null);
+  };
 
-  const checkHabitDone = (habit) => {
-    const habitToCheck = data.filter((habits) => habits.id === habit.id)
-    const filteredHabits = data.filter((habits) => habits.id != habit.id)
-
-    habitToCheck[0].completed = !(habitToCheck[0].completed);
-
-    const updatedHabits = [...filteredHabits, ...habitToCheck]
-    setData(updatedHabits)
-    localStorage.setItem("habit", JSON.stringify(updatedHabits))    
-  }
-
-  const updateHabit = (habit) => {
-    const habitToUpdate = data.filter((habits) => habits.id === habit.id)
-    
-  }
-
-  const deleteHabit = (habit) => {
-    const updatedHabits = data.filter((habits) => habits.id !== habit.id)
-    setData(updatedHabits)
-    localStorage.setItem("habit", JSON.stringify(updatedHabits))
-  }
+  const deleteHabit = (id) => {
+    setHabits(habits.filter((h) => h.id !== id));
+  };
 
   return (
     <>
-      {data.map((habit) => (
-        <div key={habit.id} className="grid grid-cols-3">
-          <p className="text-lg">{habit.text}</p>
-          <button className="border" onClick={() => checkHabitDone(habit)}></button>
-          <p className="text-lg">{habit.completed === true ? "Done" : "Not Done"}</p>
+      {habits.map((habit) => (
+        <div key={habit.id} className="grid grid-cols-4 items-center">
+          {editingId === habit.id ? (
+            <input
+              className="border rounded"
+              value={editText}
+              onChange={(e) => setEditText(e.target.value)}
+            />
+          ) : (
+            <p className="text-lg">{habit.text}</p>
+          )}
 
+          <input
+            type="checkbox"
+            checked={doneIds.includes(habit.id)}
+            onChange={() => toggleHabit(habit.id)}
+          />
+
+          {editingId === habit.id ? (
+            <button onClick={saveEdit}>Save</button>
+          ) : (
+            <button onClick={() => startEdit(habit)}>Edit</button>
+          )}
+
+          <button onClick={() => deleteHabit(habit.id)}>Delete</button>
         </div>
       ))}
 
-      <button onClick={handleInputBox} className="border">+</button>
+      <button onClick={() => showInputBox(true)} className="border">
+        +
+      </button>
 
-      {
-      inputBox === true && 
-      <div>
-        <input 
-        type="text" 
-        className="border rounded" 
-        onChange={(e) => setDailyHabit(e.target.value)}
-        value={dailyHabit}
-        
-        />
-        <button onClick={() => addNewHabit(dailyHabit)}>
-          Add
-        </button>
-      </div>
-      }
-
+      {inputBox && (
+        <div>
+          <input
+            type="text"
+            className="border rounded"
+            value={dailyHabit}
+            onChange={(e) => setDailyHabit(e.target.value)}
+          />
+          <button onClick={addNewHabit}>Add</button>
+        </div>
+      )}
     </>
-  )
-}
+  );
+};
 
 export default AddTask;
