@@ -3,6 +3,7 @@ import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import AddTask from "./components/addTask";
 import Transactions from "./components/addTransaction";
+import Todos from "./components/Todos";
 
 // Local-time key like "2026-12-01"
 const dateKey = (d) => d.toLocaleDateString("en-CA");
@@ -90,31 +91,15 @@ const App = () => {
       </div>
 
       <div className="tabs">
-        <button
-          className={`btn ${section === "habits" ? "tab-active" : ""}`}
-          onClick={() => setSection("habits")}
-        >
-          habits
-        </button>
-        <button
-          className={`btn ${section === "transactions" ? "tab-active" : ""}`}
-          onClick={() => setSection("transactions")}
-        >
-          transactions
-        </button>
+        <button className={`btn ${section === "habits" ? "tab-active" : ""}`} onClick={() => setSection("habits")}>habits</button>
+        <button className={`btn ${section === "todos" ? "tab-active" : ""}`} onClick={() => setSection("todos")}>todos</button>
+        <button className={`btn ${section === "transactions" ? "tab-active" : ""}`} onClick={() => setSection("transactions")}>money</button>
       </div>
 
-      {section === "habits" ? (
+      {section === "habits" && (
         <>
           <div style={{ marginTop: 16 }}>
-            <Calendar
-              onChange={onChange}
-              value={value}
-              tileContent={tileContent}
-              tileClassName={({ date, view }) =>
-                view === "month" && date.getDay() === 0 ? "rest-day" : null
-              }
-            />
+            <Calendar onChange={onChange} value={value} tileContent={tileContent} />
           </div>
           <AddTask
             habits={habits}
@@ -123,9 +108,9 @@ const App = () => {
             toggleHabit={toggleHabit}
           />
         </>
-      ) : (
-        <Transactions />
       )}
+      {section === "todos" && <Todos />}
+      {section === "transactions" && <Transactions />}
     </div>
   );
 };
