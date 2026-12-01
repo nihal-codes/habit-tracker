@@ -161,6 +161,7 @@ body {
   justify-content: center;
   font-size: 0.8rem;
 }
+.app .react-calendar__tile.rest-day { opacity: 0.45; }
 
 /* touch devices: bigger tap targets */
 @media (pointer: coarse) {

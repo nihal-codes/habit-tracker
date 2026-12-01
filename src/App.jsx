@@ -62,13 +62,14 @@ const App = () => {
   const tileContent = ({ date, view }) => {
     if (view !== "month") return null;
 
+    if (date.getDay() === 0) return null;
+
     const key = dateKey(date);
     const done = log[key] || [];
     const allDone =
       habits.length > 0 && habits.every((h) => done.includes(h.id));
     if (allDone) return <div>⭐</div>;
 
-    // skull only for days from startDate up to (not including) today
     if (key >= startDate && key < dateKey(new Date())) return <div>💀</div>;
 
     return null;
@@ -110,6 +111,9 @@ const App = () => {
               onChange={onChange}
               value={value}
               tileContent={tileContent}
+              tileClassName={({ date, view }) =>
+                view === "month" && date.getDay() === 0 ? "rest-day" : null
+              }
             />
           </div>
           <AddTask
