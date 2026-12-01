@@ -1,6 +1,46 @@
 @import "tailwindcss";
 
+/* =========================================================
+   THEMES
+   1. :root holds neutral structural defaults.
+   2. Each theme overrides colors AND structure.
+   ========================================================= */
+
 :root {
+  /* structure defaults (themes override what they need) */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font);
+  --prompt: "";
+  --radius: 8px;          /* panels, calendar */
+  --radius-sm: 6px;       /* buttons, inputs */
+  --tile-radius: 8px;     /* calendar day tiles */
+  --bw: 1px;              /* border thickness */
+  --divider: solid;       /* list row separators */
+  --divider-w: 1px;
+  --case: none;           /* text-transform for UI labels */
+  --tracking: 0;          /* letter-spacing for UI labels */
+  --weight: 400;
+  --weight-ui: 500;       /* buttons, titles */
+  --pad: 12px;            /* panel padding */
+  --gap: 16px;            /* space between panels */
+  --shadow: none;         /* panel shadow */
+  --shadow-btn: none;     /* button / focus / selected-day shadow */
+  --shadow-btn-active: none;
+  --press: 0px;           /* button press-down offset */
+  --glow-text: none;      /* title glow */
+  --bg-image: none;
+  --bg-size: auto;
+  --tile-outline: none;
+  --input-bg: var(--bg);
+  --hover: var(--border);
+  --accent-text: var(--accent);   /* accent-coloured text on the page bg */
+  --accent-fill: transparent;     /* filled accent buttons */
+  --accent-fg: var(--accent);     /* text on accent buttons */
+}
+
+/* ---------- terminal (default) ---------- */
+:root:not([data-theme]),
+[data-theme="terminal"] {
   color-scheme: dark;
   --bg: #0a0e0a;
   --surface: #101610;
@@ -8,35 +48,227 @@
   --text: #c8f7c8;
   --muted: #6b8f6b;
   --accent: #00ff88;
+  --on-accent: #0a0e0a;
+  --success: #00ff88;
   --warn: #ffb020;
   --danger: #ff4d4d;
+  --hover: #142414;
+
+  --font: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, monospace;
+  --prompt: "$ ";
+  --radius: 6px;
+  --radius-sm: 3px;
+  --tile-radius: 4px;
+  --divider: dashed;
+  --weight-ui: 400;
+  --glow-text: 0 0 10px rgba(0, 255, 136, 0.45);
 }
 
-[data-theme="light"] {
+/* ---------- minimal ---------- */
+[data-theme="minimal"] {
   color-scheme: light;
-  --bg: #f4f7f4;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --border: #c9d6c9;
-  --text: #14231a;
-  --muted: #5d7365;
-  --accent: #00804a;
-  --warn: #b26a00;
-  --danger: #c62828;
+  --border: #e5e5e5;
+  --text: #171717;
+  --muted: #737373;
+  --accent: #171717;
+  --on-accent: #ffffff;
+  --success: #15803d;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --hover: #f0f0f0;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --tile-radius: 10px;
+  --weight-ui: 500;
+  --pad: 16px;
+  --gap: 14px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --accent-fill: #171717;
+  --accent-fg: #ffffff;
 }
 
+/* ---------- aesthetic ---------- */
+[data-theme="aesthetic"] {
+  color-scheme: dark;
+  --bg: #1a1423;
+  --surface: #241b30;
+  --border: #3b2d52;
+  --text: #f3e8ff;
+  --muted: #a58fc4;
+  --accent: #f0abfc;
+  --on-accent: #2a1038;
+  --success: #86efac;
+  --warn: #fcd34d;
+  --danger: #fb7185;
+  --hover: #33264a;
+
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  --prompt: "✦ ";
+  --radius: 22px;
+  --radius-sm: 14px;
+  --tile-radius: 50%;          /* round day bubbles */
+  --divider: dotted;
+  --divider-w: 2px;
+  --weight-ui: 600;
+  --tracking: 0.01em;
+  --pad: 18px;
+  --gap: 18px;
+  --shadow: 0 10px 30px rgba(240, 171, 252, 0.1);
+  --bg-image:
+    radial-gradient(circle at 12% 0%, rgba(240, 171, 252, 0.18), transparent 45%),
+    radial-gradient(circle at 92% 100%, rgba(134, 239, 172, 0.1), transparent 40%);
+  --accent-fill: #f0abfc;
+  --accent-fg: #2a1038;
+}
+
+/* ---------- dracula ---------- */
+[data-theme="dracula"] {
+  color-scheme: dark;
+  --bg: #282a36;
+  --surface: #313442;
+  --border: #44475a;
+  --text: #f8f8f2;
+  --muted: #8f93a8;
+  --accent: #bd93f9;
+  --on-accent: #282a36;
+  --success: #50fa7b;
+  --warn: #ffb86c;
+  --danger: #ff5555;
+  --hover: #3d4054;
+
+  --font: ui-monospace, "Fira Code", "JetBrains Mono", Menlo, monospace;
+  --font-heading: var(--font);
+  --prompt: "λ ";
+  --radius: 8px;
+  --radius-sm: 6px;
+  --tile-radius: 6px;
+  --weight-ui: 500;
+  --accent-fill: #bd93f9;
+  --accent-fg: #282a36;
+}
+
+/* ---------- nord ---------- */
+[data-theme="nord"] {
+  color-scheme: dark;
+  --bg: #2e3440;
+  --surface: #3b4252;
+  --border: #4c566a;
+  --text: #eceff4;
+  --muted: #9aa5b8;
+  --accent: #88c0d0;
+  --on-accent: #2e3440;
+  --success: #a3be8c;
+  --warn: #ebcb8b;
+  --danger: #e07a85;
+  --hover: #434c5e;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --prompt: "# ";
+  --radius: 12px;
+  --radius-sm: 8px;
+  --tile-radius: 8px;
+  --weight-ui: 500;
+  --pad: 14px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --accent-fill: #88c0d0;
+  --accent-fg: #2e3440;
+}
+
+/* ---------- cyberpunk ---------- */
+[data-theme="cyberpunk"] {
+  color-scheme: dark;
+  --bg: #0d0221;
+  --surface: #150538;
+  --border: #3a1a6e;
+  --text: #e0f7ff;
+  --muted: #8a7fc0;
+  --accent: #05d9e8;
+  --on-accent: #0d0221;
+  --success: #00ff9f;
+  --warn: #f9f002;
+  --danger: #ff2a6d;
+  --hover: #230a52;
+
+  --font: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, monospace;
+  --prompt: "> ";
+  --radius: 2px;
+  --radius-sm: 2px;
+  --tile-radius: 2px;
+  --case: uppercase;
+  --tracking: 0.08em;
+  --weight-ui: 600;
+  --shadow: 0 0 0 1px rgba(5, 217, 232, 0.15), 0 0 18px rgba(5, 217, 232, 0.18);
+  --glow-text: 0 0 10px rgba(5, 217, 232, 0.8);
+  --bg-image:
+    linear-gradient(rgba(5, 217, 232, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 217, 232, 0.05) 1px, transparent 1px);
+  --bg-size: 32px 32px;
+  --accent-fill: #05d9e8;
+  --accent-fg: #0d0221;
+}
+
+/* ---------- neo brutalism ---------- */
+[data-theme="brutalism"] {
+  color-scheme: light;
+  --bg: #fef6e4;
+  --surface: #ffffff;
+  --border: #000000;
+  --text: #000000;
+  --muted: #4a4a4a;
+  --accent: #ffdb4d;
+  --on-accent: #000000;
+  --success: #007a4d;
+  --warn: #b45309;
+  --danger: #d62828;
+  --hover: #fff0a8;
+  --input-bg: #ffffff;
+
+  --font: "Space Grotesk", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --tile-radius: 0px;
+  --bw: 3px;
+  --divider-w: 2px;
+  --case: uppercase;
+  --tracking: 0.04em;
+  --weight: 500;
+  --weight-ui: 700;
+  --pad: 14px;
+  --gap: 22px;
+  --shadow: 5px 5px 0 #000;
+  --shadow-btn: 3px 3px 0 #000;
+  --shadow-btn-active: 1px 1px 0 #000;
+  --press: 2px;
+  --tile-outline: 2px solid #000;
+  --accent-text: #000000;
+  --accent-fill: #ffdb4d;
+  --accent-fg: #000000;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
 html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
+  background-attachment: fixed;
   color: var(--text);
-  font-family: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, monospace;
-  transition: background 0.2s, color 0.2s;
-  min-height: 100dvh;                       /* real visible height, ignores URL bar */
-  overflow-x: hidden;                       /* never scroll sideways */
-  overscroll-behavior-y: none;              /* no pull-to-refresh / bounce */
-  -webkit-tap-highlight-color: transparent; /* no gray flash on tap */
-  touch-action: manipulation;               /* removes double-tap-zoom delay */
+  font-family: var(--font);
+  font-weight: var(--weight);
+  transition: background-color 0.2s, color 0.2s;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .app {
@@ -47,63 +279,122 @@ body {
   padding-bottom: calc(16px + env(safe-area-inset-bottom));
 }
 
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 12px;
-  margin-top: 16px;
+.brand {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: var(--weight-ui);
+  color: var(--accent-text);
+  text-shadow: var(--glow-text);
+  text-transform: var(--case);
+  letter-spacing: var(--tracking);
 }
 
-.section-title { color: var(--muted); font-size: 0.8rem; margin-bottom: 8px; }
-.section-title::before { content: "$ "; color: var(--accent); }
+.panel {
+  background: var(--surface);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--pad);
+  margin-top: var(--gap);
+}
 
-/* ---------- buttons & inputs ---------- */
+.section-title {
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: var(--weight-ui);
+  text-transform: var(--case);
+  letter-spacing: var(--tracking);
+  margin-bottom: 8px;
+}
+.section-title::before { content: var(--prompt); color: var(--accent-text); }
+
+/* =========================================================
+   BUTTONS & INPUTS
+   ========================================================= */
 .btn {
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
   padding: 4px 10px;
   font: inherit;
   font-size: 0.8rem;
+  font-weight: var(--weight-ui);
+  text-transform: var(--case);
+  letter-spacing: var(--tracking);
   cursor: pointer;
   flex-shrink: 0;
   white-space: nowrap;
   user-select: none;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.15s;
 }
-.btn:hover { border-color: var(--accent); color: var(--accent); }
-.btn-accent { border-color: var(--accent); color: var(--accent); }
+.btn:hover {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+  background: var(--hover);
+}
+.btn:active {
+  transform: translate(var(--press), var(--press));
+  box-shadow: var(--shadow-btn-active);
+}
+
+/* accent / selected-tab buttons */
+.btn-accent,
+.tab-active {
+  background: var(--accent-fill);
+  color: var(--accent-fg);
+  border-color: var(--accent-text);
+}
+.btn-accent:hover,
+.tab-active:hover {
+  background: var(--accent-fill);
+  color: var(--accent-fg);
+  filter: brightness(1.12);
+}
+
 .btn-danger:hover { border-color: var(--danger); color: var(--danger); }
 
 .input {
-  background: var(--bg);
+  background: var(--input-bg);
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-sm);
   padding: 6px 10px;
   font: inherit;
-  font-size: 16px;                          /* prevents focus-zoom in webviews */
+  font-size: 16px;
   outline: none;
   min-width: 0;
 }
-.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--muted); opacity: 0.75; }
+.input:focus {
+  border-color: var(--accent-text);
+  box-shadow: var(--shadow-btn);
+}
 
-/* ---------- tabs ---------- */
-.tabs { display: flex; gap: 8px; margin-top: 16px; }
+/* tabs */
+.tabs { display: flex; gap: 8px; margin-top: var(--gap); }
 .tabs .btn { flex: 1; padding: 8px; }
-.tab-active { border-color: var(--accent); color: var(--accent); }
 
-/* ---------- habits ---------- */
-.habit-row {
+/* =========================================================
+   HABITS
+   ========================================================= */
+.habit-row,
+.tx-row,
+.todo-row {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 8px 0;
-  border-bottom: 1px dashed var(--border);
+  border-bottom: var(--divider-w) var(--divider) var(--border);
 }
-.habit-row:last-child { border-bottom: none; }
-.habit-row input[type="checkbox"] {
+.habit-row:last-child,
+.tx-row:last-child,
+.todo-row:last-child { border-bottom: none; }
+
+.habit-row input[type="checkbox"],
+.todo-row input[type="checkbox"] {
   accent-color: var(--accent);
   width: 18px;
   height: 18px;
@@ -111,59 +402,74 @@ body {
 .habit-row > span { min-width: 0; overflow-wrap: anywhere; }
 .habit-done { color: var(--muted); text-decoration: line-through; }
 
-/* ---------- transactions ---------- */
-.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-.summary p:first-child { color: var(--muted); font-size: 0.7rem; }
-.summary p { overflow-wrap: anywhere; }
-
-.tx-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px dashed var(--border);
+/* =========================================================
+   TRANSACTIONS
+   ========================================================= */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
 }
-.tx-row:last-child { border-bottom: none; }
+.summary p { overflow-wrap: anywhere; }
+.summary p:first-child {
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-transform: var(--case);
+  letter-spacing: var(--tracking);
+}
+
 .tx-row > div { min-width: 0; overflow-wrap: anywhere; }
 .tx-meta { color: var(--muted); font-size: 0.7rem; }
-.tx-amount { flex-shrink: 0; white-space: nowrap; }
+.tx-amount { flex-shrink: 0; white-space: nowrap; font-weight: var(--weight-ui); }
 .tx-desc { flex: 1 1 140px; min-width: 0; }
-.income { color: var(--accent); }
+.income { color: var(--success); }
 .expense { color: var(--danger); }
 
-/* ---------- todos ---------- */
-.todo-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px dashed var(--border);
-}
-.todo-row:last-child { border-bottom: none; }
+/* =========================================================
+   TODOS
+   ========================================================= */
 .todo-row > div { min-width: 0; overflow-wrap: anywhere; }
-.todo-row input[type="checkbox"] {
-  accent-color: var(--accent);
-  width: 18px;
-  height: 18px;
-}
 .warn { color: var(--warn); }
 
-/* ---------- calendar ---------- */
+/* =========================================================
+   CALENDAR (.app prefix beats react-calendar's own CSS)
+   ========================================================= */
 .app .react-calendar {
   width: 100%;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-family: inherit;
+  padding: 6px;
+}
+.app .react-calendar button {
   color: var(--text);
   font-family: inherit;
 }
-.app .react-calendar button { color: var(--text); font-family: inherit; }
+.app .react-calendar__navigation button {
+  font-weight: var(--weight-ui);
+  text-transform: var(--case);
+  letter-spacing: var(--tracking);
+  border-radius: var(--radius-sm);
+}
 .app .react-calendar__navigation button:enabled:hover,
-.app .react-calendar__tile:enabled:hover { background: var(--border); }
+.app .react-calendar__navigation button:enabled:focus,
+.app .react-calendar__tile:enabled:hover,
+.app .react-calendar__tile--hasActive { background: var(--hover); }
+
+.app .react-calendar__month-view__weekdays {
+  font-size: 0.7rem;
+  font-weight: var(--weight-ui);
+  text-transform: var(--case);
+  letter-spacing: var(--tracking);
+}
 .app .react-calendar__month-view__weekdays abbr { text-decoration: none; color: var(--muted); }
 .app .react-calendar__month-view__days__day--neighboringMonth { opacity: 0.35; }
 
-/* square, rounded tiles with centered content */
+/* square tiles, shape comes from the theme */
 .app .react-calendar__tile {
   aspect-ratio: 1;
   padding: 2px;
@@ -172,28 +478,31 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
-  border-radius: 10px;
+  border-radius: var(--tile-radius);
 }
 .app .react-calendar__tile.rest-day { opacity: 0.45; }
 
 /* today: outline only. Must come BEFORE the active rule. */
 .app .react-calendar button.react-calendar__tile--now {
   background: transparent;
-  outline: 1px solid var(--accent);
+  outline: var(--divider-w) solid var(--accent-text);
   outline-offset: -1px;
 }
 
-/* selected day: higher specificity than the generic button color rule,
-   so the text is dark-on-accent and readable in both themes */
+/* selected day: dark-on-accent text in every theme */
 .app .react-calendar button.react-calendar__tile--active,
 .app .react-calendar button.react-calendar__tile--active:enabled:hover,
 .app .react-calendar button.react-calendar__tile--active:enabled:focus {
   background: var(--accent);
-  color: var(--bg);
+  color: var(--on-accent);
   font-weight: 700;
+  outline: var(--tile-outline);
+  box-shadow: var(--shadow-btn);
 }
 
-/* ---------- touch devices: bigger tap targets ---------- */
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 @media (pointer: coarse) {
   .btn { padding: 10px 14px; min-height: 44px; }
   .input { padding: 10px 12px; min-height: 44px; }
@@ -202,10 +511,9 @@ body {
   .todo-row input[type="checkbox"] { width: 24px; height: 24px; }
 }
 
-/* ---------- small phones (≤400px) ---------- */
 @media (max-width: 400px) {
   .app { padding-left: 12px; padding-right: 12px; }
-  .tx-desc { flex-basis: 100%; }            /* description gets its own line */
+  .tx-desc { flex-basis: 100%; }
   .summary p:nth-child(2) { font-size: 0.85rem; }
   .app .react-calendar__navigation button { min-width: 36px; }
 }

@@ -5,6 +5,8 @@ import AddTask from "./components/addTask";
 import Transactions from "./components/addTransaction";
 import Todos from "./components/Todos";
 
+const THEMES = ["terminal", "minimal", "aesthetic", "dracula", "nord", "cyberpunk", "brutalism"];
+
 // Local-time key like "2026-12-01"
 const dateKey = (d) => d.toLocaleDateString("en-CA");
 
@@ -12,13 +14,15 @@ const App = () => {
   const [section, setSection] = useState("habits");
   const [value, onChange] = useState(new Date());
 
-  const [theme, setTheme] = useState(
-    () =>
-      localStorage.getItem("theme") ||
-      (window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark")
-  );
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    if (THEMES.includes(saved)) return saved;
+    if (saved === "light") return "minimal";   // migrate old values
+    if (saved === "dark") return "terminal";
+    return window.matchMedia("(prefers-color-scheme: light)").matches
+      ? "minimal"
+      : "terminal";
+  });
 
   const [habits, setHabits] = useState(
     () => JSON.parse(localStorage.getItem("habit")) || []
@@ -63,6 +67,7 @@ const App = () => {
   const tileContent = ({ date, view }) => {
     if (view !== "month") return null;
 
+    // Sunday = rest day: always blank
     if (date.getDay() === 0) return null;
 
     const key = dateKey(date);
@@ -79,27 +84,54 @@ const App = () => {
   return (
     <div className="app">
       <div className="flex justify-between items-center">
-        <h1 className="text-xl" style={{ color: "var(--accent)" }}>
-          &gt; tracker_
+        <h1 className="brand">
+          &gt; fuckit_
         </h1>
-        <button
-          className="btn"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        <select
+          className="input"
+          value={theme}
+          onChange={(e) => setTheme(e.target.value)}
         >
-          {theme === "dark" ? "light" : "dark"}
-        </button>
+          {THEMES.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="tabs">
-        <button className={`btn ${section === "habits" ? "tab-active" : ""}`} onClick={() => setSection("habits")}>habits</button>
-        <button className={`btn ${section === "todos" ? "tab-active" : ""}`} onClick={() => setSection("todos")}>todos</button>
-        <button className={`btn ${section === "transactions" ? "tab-active" : ""}`} onClick={() => setSection("transactions")}>money</button>
+        <button
+          className={`btn ${section === "habits" ? "tab-active" : ""}`}
+          onClick={() => setSection("habits")}
+        >
+          habits
+        </button>
+        <button
+          className={`btn ${section === "todos" ? "tab-active" : ""}`}
+          onClick={() => setSection("todos")}
+        >
+          todos
+        </button>
+        <button
+          className={`btn ${section === "transactions" ? "tab-active" : ""}`}
+          onClick={() => setSection("transactions")}
+        >
+          money
+        </button>
       </div>
 
       {section === "habits" && (
         <>
           <div style={{ marginTop: 16 }}>
-            <Calendar onChange={onChange} value={value} tileContent={tileContent} />
+            <Calendar
+              onChange={onChange}
+              value={value}
+              tileContent={tileContent}
+              tileClassName={({ date, view }) =>
+                view === "month" && date.getDay() === 0 ? "rest-day" : null
+              }
+            />
           </div>
           <AddTask
             habits={habits}
