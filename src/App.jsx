@@ -85,7 +85,7 @@ const App = () => {
     <div className="app">
       <div className="flex justify-between items-center">
         <h1 className="brand">
-          &gt; fuckit_
+          &gt; fuxxit_
         </h1>
         <select
           className="input"
